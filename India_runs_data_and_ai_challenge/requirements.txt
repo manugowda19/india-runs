@@ -1,0 +1,2 @@
+# The ranking pipeline uses only the Python standard library (3.9+).
+# No third-party packages are required to reproduce the submission CSV.
