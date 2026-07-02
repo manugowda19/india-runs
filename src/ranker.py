@@ -35,8 +35,8 @@ import time
 from datetime import datetime
 from typing import Iterable, List, Tuple
 
-from files.honeypots import compute_honeypot_score
-from files.jd_keywords import (
+from src.honeypots import compute_honeypot_score
+from src.jd_keywords import (
     CONSULTING_COMPANIES,
     FREETEXT_EVAL_PHRASES,
     FREETEXT_PRODUCT_PHRASES,

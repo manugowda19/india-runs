@@ -1,3 +1,24 @@
+# --- Challenge data (do NOT commit: 465 MB, exceeds GitHub's file-size limit) ---
+candidates.jsonl
+**/candidates.jsonl
+
+# --- OS / editor cruft ---
 .DS_Store
 **/.DS_Store
-India_runs_data_and_ai_challenge/candidates.jsonl
+*.code-workspace
+.sixth/
+.claude/
+.vscode/
+.idea/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# --- Local verification artifacts ---
+submission/*_verify.csv

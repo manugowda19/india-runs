@@ -13,7 +13,7 @@ import sys
 import time
 from pathlib import Path
 
-from files.ranker import compute_final_score, make_reasoning
+from src.ranker import compute_final_score, make_reasoning
 
 
 def main():

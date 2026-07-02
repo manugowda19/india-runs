@@ -1,0 +1,75 @@
+# Redrob Hackathon v4 — Submission Metadata
+# Fields here should match what is submitted via the portal at upload time.
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "TODO-your-team-name"
+
+primary_contact:
+  name: "Manu Gowda"
+  email: "TODO@example.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Manu Gowda"
+    email: "TODO@example.com"
+    role: "ML Engineer / Team Lead"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/manugowda19/india-runs"
+sandbox_link: "TODO-hosted-sandbox-url"   # e.g. HuggingFace Spaces / Streamlit / Replit / Colab
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission/submission.csv"
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "MacBook Pro (Apple Silicon)"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.9+"
+  os: "macOS (Darwin 24.3)"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration (transparency only — declared use is NOT penalized)
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude for architectural discussion, code review, and repository cleanup.
+  No candidate data was fed to any hosted LLM; the ranking pipeline itself makes
+  no network or LLM calls and runs on CPU using only the Python standard library.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Interpretable feature-based ranker (pure Python stdlib), no LLM calls.
+  final_score = jd_fit x availability_multiplier. jd_fit is a weighted blend of
+  skill match, career/title fit, free-text prose evidence, experience band, tenure
+  quality, external validation, location, education, and salary fit. Free-text
+  scoring reads the summary and role descriptions so plain-language strong
+  candidates surface and keyword-stuffers sink. A behavioral availability
+  multiplier folds engagement signals into fit. The JD's "do NOT want" list is
+  encoded as hard disqualifiers (pure research, all-consulting, CV/speech/robotics
+  without NLP/IR), plus a contradiction-based honeypot detector. Streams the pool
+  with a size-100 min-heap: ~49s for 100k candidates, ~16 MB RAM, 0 honeypots in
+  the top 100.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
